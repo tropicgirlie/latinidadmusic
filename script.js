@@ -7,9 +7,9 @@ const rhythms = {
     tags: ['DRUMS', 'DANCE', 'CARIBBEAN'],
     source: 'https://avpreservation.si.edu/spotlight/mexican-america/mexican-america-glossary',
     artists: [
-      {name:'Totó La Momposina', kind:'Traditional voice', url:'https://open.spotify.com/artist/26BL0aeVS96sje8JfCNfUk?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=2b5c1ace-dd7d-4dcc-b577-35bb9dc99686'},
-      {name:'Lucho Bermúdez', kind:'Orchestral classic', url:'https://open.spotify.com/artist/5x1E6GVoNd2Haj7Jtvg3E0?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7f4e47c1-1df7-4ce3-82ae-9cbdb0ab38e0'},
-      {name:'Bomba Estéreo', kind:'Contemporary fusion', url:'https://open.spotify.com/artist/5n9bMYfz9qss2VOW89EVs2?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=14638ca3-b914-422f-a5ca-95ab59c53ac1'}
+      {name:'Totó La Momposina', kind:'Traditional voice', track:'El Pescador', url:'https://www.youtube.com/watch?v=3wN5YcDTx0Y'},
+      {name:'Lucho Bermúdez', kind:'Orchestral classic', track:'Colombia Tierra Querida', url:'https://www.youtube.com/watch?v=71mKm2ezSWQ'},
+      {name:'Bomba Estéreo', kind:'Contemporary fusion', track:'Fuego', url:'https://www.youtube.com/watch?v=5iIwl4jqVOw'}
     ]
   },
   vallenato: {
@@ -20,9 +20,9 @@ const rhythms = {
     tags: ['ACCORDION', 'STORIES', 'MAGDALENA'],
     source: 'https://ich.unesco.org/en/USL/traditional-vallenato-music-of-the-greater-magdalena-region-01095',
     artists: [
-      {name:'Diomedes Diaz', kind:'Vallenato voice', url:'https://open.spotify.com/artist/66NweiA3nU84k1S3SZdTSG?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=24ace9ce-5c2a-48ce-97b9-41bf85216454'},
-      {name:'Carlos Vives', kind:'Contemporary interpretation', url:'https://open.spotify.com/artist/4vhNDa5ycK0ST968ek7kRr?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a0212aa2-258a-4a9c-9cc5-2133a18335fe'},
-      {name:'Silvestre Dangond', kind:'Modern vallenato', url:'https://open.spotify.com/artist/3OcvS8PzSGYMBvLdzY6g3e?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=3a40cfbf-f605-4426-b40e-19a34a1c84b2'}
+      {name:'Diomedes Díaz', kind:'Vallenato voice', track:'Bonita', url:'https://www.youtube.com/watch?v=JX0b0OwKGE0'},
+      {name:'Carlos Vives', kind:'Contemporary interpretation', track:'La Gota Fría', url:'https://www.youtube.com/watch?v=Nmb80HXWsFQ'},
+      {name:'Silvestre Dangond', kind:'Modern vallenato', track:'Las Locuras Mías', url:'https://www.youtube.com/watch?v=bi3-j4crPT4'}
     ]
   },
   marimba: {
@@ -33,9 +33,9 @@ const rhythms = {
     tags: ['MARIMBA', 'VOICE', 'COLOMBIA + ECUADOR'],
     source: 'https://ich.unesco.org/en/RL/marimba-music-traditional-chants-and-dances-from-the-colombia-south-pacific-region-and-esmeraldas-province-of-ecuador-01099',
     artists: [
-      {name:'Canalón de Timbiquí', kind:'Pacific voices', url:'https://open.spotify.com/artist/49qnSNt8EO6ppsKVddyInS?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=eda2af29-9e40-47f1-9d82-53e12c05f989'},
-      {name:'Grupo Bahia', kind:'Pacific ensemble', url:'https://open.spotify.com/artist/6ykPwZtw5Kg15wT3AIg0ld?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f8cb56a5-d96f-4003-abc6-c2201b624371'},
-      {name:'Herencia de Timbiqui', kind:'Contemporary Pacific sound', url:'https://open.spotify.com/artist/3aeY1LxKK63GRg7tmI8UVa?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=98c470b2-a188-4cfc-a241-1969fd3bce12'}
+      {name:'Canalón de Timbiquí', kind:'Pacific voices', track:'Tío Guachupecito', url:'https://www.youtube.com/watch?v=2e6YcuUAPR4'},
+      {name:'Grupo Bahía', kind:'Pacific ensemble', track:'Te Vengo a Cantar', url:'https://www.youtube.com/watch?v=xq3M_h8LD_I'},
+      {name:'Herencia de Timbiquí', kind:'Contemporary Pacific sound', track:'Amanece', url:'https://www.youtube.com/watch?v=BuBrF_npl_g'}
     ]
   },
   bullerengue: {
@@ -46,7 +46,7 @@ const rhythms = {
     tags: ['VOICE', 'DRUMS', 'DANCE'],
     source: 'https://www.mincultura.gov.co/noticias/Paginas/colombia-reconoce-a-tres-territorios-que-mantienen-vivo-el-legado-del-bullerengue.aspx',
     artists: [
-      {name:'Orito Cantora & Jenn del Tambó', kind:'Soy guerrera, soy tamborera', url:'https://open.spotify.com/track/4QfQlpk7Rsez11wTkJzj43'}
+      {name:'Orito Cantora & Jenn del Tambó', kind:'Mapalé', track:'Soy guerrera, soy tamborera', url:'https://www.youtube.com/watch?v=Fiv4A0KpBOc'}
     ]
   }
 };
@@ -112,10 +112,10 @@ function renderRhythm(key, scroll = false) {
   artistList.replaceChildren(...rhythm.artists.map((artist, index) => {
     const link = document.createElement('a');
     link.className = 'artist-row'; link.href = artist.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', currentLanguage() === 'es' ? `Abrir ${artist.name} en Spotify` : currentLanguage() === 'pt-BR' ? `Abrir ${artist.name} no Spotify` : `Open ${artist.name} on Spotify`);
+    link.setAttribute('aria-label', currentLanguage() === 'es' ? `Abrir ${artist.name} · ${artist.track} en YouTube` : currentLanguage() === 'pt-BR' ? `Abrir ${artist.name} · ${artist.track} no YouTube` : `Open ${artist.name} · ${artist.track} on YouTube`);
     const num = document.createElement('span'); num.className = 'artist-index'; num.textContent = `0${index + 1}`;
     const name = document.createElement('span'); name.className = 'artist-name'; name.textContent = artist.name;
-    const kind = document.createElement('span'); kind.className = 'artist-kind'; kind.textContent = translate(artist.kind); name.append(kind);
+    const kind = document.createElement('span'); kind.className = 'artist-kind'; kind.textContent = `${artist.track} · ${translate(artist.kind)}`; name.append(kind);
     const arrow = document.createElement('span'); arrow.className = 'artist-arrow'; arrow.setAttribute('aria-hidden','true'); arrow.textContent = '↗';
     link.append(num,name,arrow); return link;
   }));
