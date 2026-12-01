@@ -63,19 +63,35 @@
             <a class="button button-primary" data-feature="brazil" href="#brasil-listen" hidden>Explore Brazil <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="hero-art" data-feature="colombia" aria-hidden="true">
+        <div class="hero-art" aria-hidden="true">
           <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
           <div class="record-shadow"></div>
-          <div class="record"><div class="record-label"><span>LATINIDAD</span><strong>CO<br/>LOM<br/>BIA</strong><small>SIDE A • 01</small></div></div>
-          <span class="art-star art-star-one">✳</span><span class="art-star art-star-two">✳</span>
-          <div class="art-caption"><span>CURATED JOURNEY</span><strong>LATIN AMERICA / VOL. 01</strong></div>
-        </div>
-        <div class="hero-art hero-art-brazil" data-feature="brazil" aria-hidden="true" hidden>
-          <div class="art-orbit orbit-one"></div>
-          <div class="record-sleeve">
-            <img src="./assets/brazil-cover.jpeg" width="1344" height="896" alt=""/>
-            <div class="sleeve-label"><span>LATINIDAD</span><strong>Brasil.</strong><span>VOL. 02</span></div>
+          <div class="record">
+              <div class="record-label label-colombia" data-feature="colombia">
+                <img src="./assets/colombia-cover.jpeg" width="1344" height="896" alt=""/>
+                <svg viewBox="0 0 200 200" focusable="false" aria-hidden="true">
+                  <defs>
+                    <path id="label-colombia-top" d="M 12,100 a 88,88 0 0,1 176,0"/>
+                    <path id="label-colombia-bottom" d="M 8,100 a 92,92 0 0,0 184,0"/>
+                  </defs>
+                  <text class="label-country"><textPath href="#label-colombia-top" startOffset="50%">COLOMBIA</textPath></text>
+                  <text class="label-volume"><textPath href="#label-colombia-bottom" startOffset="50%">LATINIDAD · VOL. 01</textPath></text>
+                </svg>
+              </div>
+              <div class="record-label label-brazil" data-feature="brazil" hidden>
+                <img src="./assets/brazil-cover.jpeg" width="1344" height="896" alt=""/>
+                <svg viewBox="0 0 200 200" focusable="false" aria-hidden="true">
+                  <defs>
+                    <path id="label-brazil-top" d="M 12,100 a 88,88 0 0,1 176,0"/>
+                    <path id="label-brazil-bottom" d="M 8,100 a 92,92 0 0,0 184,0"/>
+                  </defs>
+                  <text class="label-country"><textPath href="#label-brazil-top" startOffset="50%">BRASIL</textPath></text>
+                  <text class="label-volume"><textPath href="#label-brazil-bottom" startOffset="50%">LATINIDAD · VOL. 02</textPath></text>
+                </svg>
+              </div>
           </div>
+          <span class="art-star art-star-one">✳</span><span class="art-star art-star-two">✳</span>
+          <div class="art-caption"><span>CURATED JOURNEY</span><strong data-feature="colombia">LATIN AMERICA / VOL. 01</strong><strong data-feature="brazil" hidden>LATIN AMERICA / VOL. 02</strong></div>
         </div>
       </div>
       <div class="hero-bottom"><span>SCROLL TO LISTEN CLOSER</span><span>COLOMBIA <span aria-hidden="true">↘</span> BRASIL</span></div>
