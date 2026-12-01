@@ -37,6 +37,17 @@ const rhythms = {
       {name:'Grupo Bahia', kind:'Pacific ensemble', url:'https://open.spotify.com/artist/6ykPwZtw5Kg15wT3AIg0ld?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f8cb56a5-d96f-4003-abc6-c2201b624371'},
       {name:'Herencia de Timbiqui', kind:'Contemporary Pacific sound', url:'https://open.spotify.com/artist/3aeY1LxKK63GRg7tmI8UVa?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=98c470b2-a188-4cfc-a241-1969fd3bce12'}
     ]
+  },
+  bullerengue: {
+    number: '04 / CARIBBEAN COAST', title: 'Bullerengue',
+    lede: 'Listen for the cantadora and the chorus that answers her.',
+    body: 'As the dancers move, handclaps and the llamador hold the beat. The alegre drum plays around the sung phrases.',
+    origin: 'Afro-Colombian communities along the Caribbean coast have passed this sung dance from one generation to the next. You can hear it in María La Baja, Puerto Escondido and Necoclí.',
+    tags: ['VOICE', 'DRUMS', 'DANCE'],
+    source: 'https://www.mincultura.gov.co/noticias/Paginas/colombia-reconoce-a-tres-territorios-que-mantienen-vivo-el-legado-del-bullerengue.aspx',
+    artists: [
+      {name:'Orito Cantora & Jenn del Tambó', kind:'Soy guerrera, soy tamborera', url:'https://open.spotify.com/track/4QfQlpk7Rsez11wTkJzj43'}
+    ]
   }
 };
 
@@ -63,6 +74,7 @@ function renderRhythm(key, scroll = false) {
   $('#detail-body').textContent = translate(rhythm.body);
   $('#detail-origin').textContent = translate(rhythm.origin);
   $('#detail-tags').replaceChildren(...rhythm.tags.map(tag => { const span = document.createElement('span'); span.textContent = translate(tag); return span; }));
+  $('#featured-performance').hidden = key !== 'bullerengue';
   $('#detail-source').href = rhythm.source;
   artistList.replaceChildren(...rhythm.artists.map((artist, index) => {
     const link = document.createElement('a');

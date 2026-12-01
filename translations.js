@@ -14,7 +14,14 @@ const copy = [
   ['01 / COLOMBIA','01 / COLOMBIA','01 / COLÔMBIA'],
   ['COLOMBIA','COLOMBIA','COLÔMBIA'],
   ['COLOMBIA / VOL. 01','COLOMBIA / VOL. 01','COLÔMBIA / VOL. 01'],
-  ['THREE SOUNDS, ONE JOURNEY','TRES SONIDOS, UN VIAJE','TRÊS SONS, UMA VIAGEM'],
+  ["04 / CARIBBEAN COAST", "04 / COSTA CARIBE", "04 / COSTA CARIBENHA"],
+  ["CALL AND RESPONSE", "CANTO Y RESPUESTA", "CANTO E RESPOSTA"],
+  ["One voice sings a line. The circle answers.", "Una voz canta un verso. La rueda responde.", "Uma voz canta um verso. A roda responde."],
+  ["Listen for the cantadora and the chorus that answers her.", "Escucha a la cantadora y al coro que le responde.", "Ouça a cantadora e o coro que responde a ela."],
+  ["As the dancers move, handclaps and the llamador hold the beat. The alegre drum plays around the sung phrases.", "Mientras se baila, las palmas y el llamador marcan el pulso. El tambor alegre juega con las frases del canto.", "Enquanto se dança, as palmas e o llamador marcam o pulso. O tambor alegre brinca com as frases do canto."],
+  ["Afro-Colombian communities along the Caribbean coast have passed this sung dance from one generation to the next. You can hear it in María La Baja, Puerto Escondido and Necoclí.", "Las comunidades afrocolombianas de la costa Caribe han transmitido este baile cantado de generación en generación. Se escucha en María La Baja, Puerto Escondido y Necoclí.", "As comunidades afro-colombianas do litoral caribenho transmitem essa dança cantada de geração em geração. Ela pode ser ouvida em María La Baja, Puerto Escondido e Necoclí."],
+  ["Watch the performance", "Ver la interpretación", "Assistir à apresentação"],
+  ['FOUR SOUNDS, ONE JOURNEY','CUATRO SONIDOS, UN VIAJE','QUATRO SONS, UMA VIAGEM'],
   ['Editorial collage of Colombian percussion, accordion bellows and marimba bars','Collage editorial de percusión colombiana, fuelle de acordeón y barras de marimba','Colagem editorial de percussão colombiana, fole de sanfona e barras de marimba'],
   ['Editorial collage of Brazilian percussion and accordion forms','Collage editorial de percusión brasileña y formas de acordeón','Colagem editorial de percussão brasileira e formas de sanfona'],
   ['Feel a place','Siente un lugar','Sinta um lugar'],
@@ -34,7 +41,7 @@ const copy = [
   ['A map you','Un mapa que','Um mapa que'],
   ['can feel.','se siente.','se sente.'],
   ['Music does not stop at a border. It travels through people, places, memory and reinvention.','La música no se detiene en una frontera. Viaja con las personas, los lugares, la memoria y la reinvención.','A música não para na fronteira. Ela viaja com pessoas, lugares, memórias e reinvenções.'],
-  ['Latinidad begins in Colombia with three listening doors. Each opens onto a region, a history and a sound. Save what moves you, trace the songs that traveled, then follow the artists into Spotify.','Latinidad comienza en Colombia con tres puertas para escuchar. Cada una abre una región, una historia y un sonido. Guarda lo que te mueve, sigue las canciones que viajaron y descubre a sus artistas en Spotify.','Latinidad começa na Colômbia com três portas de escuta. Cada uma revela uma região, uma história e um som. Salve o que mexe com você, siga as canções que viajaram e descubra os artistas no Spotify.'],
+  ['Latinidad begins in Colombia with four listening doors. Each opens onto a region, a history and a sound. Save what moves you, trace the songs that traveled, then follow the artists into Spotify.','Latinidad comienza en Colombia con cuatro puertas para escuchar. Cada una abre una región, una historia y un sonido. Guarda lo que te mueve, sigue las canciones que viajaron y descubre a sus artistas en Spotify.','Latinidad começa na Colômbia com quatro portas de escuta. Cada uma revela uma região, uma história e um som. Salve o que mexe com você, siga as canções que viajaram e descubra os artistas no Spotify.'],
   ['Choose your first rhythm','Elige tu primer ritmo','Escolha seu primeiro ritmo'],
   ['CARIBBEAN','CARIBE','CARIBE'],
   ['SOUTH PACIFIC','PACÍFICO SUR','PACÍFICO SUL'],
@@ -42,7 +49,7 @@ const copy = [
   ['START SOMEWHERE. GO EVERYWHERE.','EMPIEZA EN UN LUGAR. VE A TODOS.','COMECE EM UM LUGAR. VÁ A TODOS.'],
   ['Choose your','Elige tu','Escolha seu'],
   ['rhythm.','ritmo.','ritmo.'],
-  ['Three sounds, three points of entry. Tap a card to meet the artists, or save it for later.','Tres sonidos, tres formas de entrar. Toca una tarjeta para conocer a los artistas o guárdala para después.','Três sons, três portas de entrada. Toque em um cartão para conhecer os artistas ou salve para depois.'],
+  ['Four sounds, four points of entry. Tap a card to meet the artists, or save it for later.','Cuatro sonidos, cuatro formas de entrar. Toca una tarjeta para conocer a los artistas o guárdala para después.','Quatro sons, quatro portas de entrada. Toque em um cartão para conhecer os artistas ou salve para depois.'],
   ['01 / CARIBBEAN COAST','01 / COSTA CARIBE','01 / COSTA CARIBENHA'],
   ['02 / GREATER MAGDALENA','02 / GRAN MAGDALENA','02 / GRANDE MAGDALENA'],
   ['03 / SOUTH PACIFIC','03 / PACÍFICO SUR','03 / PACÍFICO SUL'],
@@ -153,7 +160,7 @@ function applyLanguage() {
   });
   sourceAttributes.forEach(([el, name, original]) => el.setAttribute(name, t(original)));
   const pageTitle = currentLang === 'es' ? 'Latinidad — Colombia en ritmo' : currentLang === 'pt-BR' ? 'Latinidad — Colômbia em ritmo' : 'Latinidad — Colombia, in rhythm';
-  const description = currentLang === 'es' ? 'Latinidad es un atlas vivo de ritmos latinoamericanos. Comienza en Colombia: descubre la cumbia, el vallenato y la música de marimba del Pacífico sur, y conoce a sus artistas en Spotify.' : currentLang === 'pt-BR' ? 'Latinidad é um atlas vivo dos ritmos latino-americanos. Comece pela Colômbia: descubra a cúmbia, o vallenato e a música de marimba do Pacífico sul, e conheça os artistas no Spotify.' : 'Latinidad is a living atlas of Latin American rhythms. Begin in Colombia: discover cumbia, vallenato, and the marimba music of the South Pacific, then meet the artists on Spotify.';
+  const description = currentLang === 'es' ? 'Latinidad es un atlas vivo de ritmos latinoamericanos. Comienza en Colombia: descubre el bullerengue, la cumbia, el vallenato y la música de marimba del Pacífico sur, y conoce a sus artistas en Spotify.' : currentLang === 'pt-BR' ? 'Latinidad é um atlas vivo dos ritmos latino-americanos. Comece pela Colômbia: descubra o bullerengue, a cúmbia, o vallenato e a música de marimba do Pacífico sul, e conheça os artistas no Spotify.' : 'Latinidad is a living atlas of Latin American rhythms. Begin in Colombia: discover bullerengue, cumbia, vallenato, and the marimba music of the South Pacific, then meet the artists on Spotify.';
   document.title = pageTitle;
   document.querySelector('meta[name="description"]').content = description;
   document.querySelector('meta[property="og:title"]').content = pageTitle;
