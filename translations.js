@@ -1,5 +1,10 @@
 // Each entry is [English source, Colombian Spanish, Brazilian Portuguese].
 const copy = [
+  ['Featured country','País destacado','País em destaque'],
+  ['Colombia','Colombia','Colômbia'],
+  ['02 / BRAZIL','02 / BRASIL','02 / BRASIL'],
+  ['The sounds of','Los sonidos de','Os sons do'],
+  ['Hear two voices tell a story over a viola, follow the curimbó drums in Pará, and listen for a cattle call from the sertão. Explore ten Brazilian traditions through the people who play them.','Escucha dos voces que cuentan una historia al son de la viola, sigue los tambores curimbó en Pará y descubre cómo se llama al ganado en el sertão. Explora diez tradiciones brasileñas de la mano de quienes las interpretan.','Ouça duas vozes contando um causo ao som da viola, acompanhe os curimbós no Pará e escute um aboio do sertão. Conheça dez tradições brasileiras com quem faz essa música.'],
   ["Explore Brazil", "Explora Brasil", "Explore o Brasil"],
   ["Brazil", "Brasil", "Brasil"],
   ["BRAZIL / VOL. 02", "BRASIL / VOL. 02", "BRASIL / VOL. 02"],

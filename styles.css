@@ -108,3 +108,24 @@ body{font-family:'Faustina',Georgia,serif;font-size:17px;line-height:1.5}
 .br-links a { color: #24513f; text-decoration: underline; text-underline-offset: .22em; }
 #brasil, #brasil-listen { scroll-margin-top: 72px; }
 @media (max-width: 720px) { .br-grid { grid-template-columns: 1fr; gap: 8px; } }
+
+[data-feature][hidden], .country-picker[hidden] { display: none; }
+.hero-copy .eyebrow { margin-bottom: 18px; }
+.country-picker { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 24px; border: 1px solid #718477; border-radius: 30px; }
+.country-picker legend, .country-picker input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.country-picker label { position: relative; cursor: pointer; }
+.country-picker span { display: grid; place-items: center; min-height: 38px; min-width: 84px; padding-inline: 16px; border-radius: 24px; font: 700 16px 'Truculenta', sans-serif; }
+.country-picker input:checked + span { background: #eab95b; color: #192723; }
+.country-picker input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.country-picker label:hover input:not(:checked) + span { background: #334a40; }
+.hero-art-brazil { display: grid; place-items: center; }
+.record-sleeve { width: min(78%, 480px); aspect-ratio: 1; position: relative; overflow: hidden; transform: rotate(5deg); background: #e5b653; border: 1px solid #a68e59; box-shadow: 0 25px 48px #0e171c88; }
+.record-sleeve img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sleeve-label { position: absolute; inset: auto 0 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 6%; background: #e9bd64; color: #20362b; font: 700 13px 'Truculenta', sans-serif; letter-spacing: .08em; }
+.sleeve-label strong { font: italic 500 clamp(32px, 4vw, 58px)/1.1 'Faustina', Georgia, serif; letter-spacing: -.05em; }
+@media (max-width: 720px) {
+  .country-picker { margin-bottom: 22px; }
+  .country-picker span { min-height: 44px; }
+  .hero-art-brazil { min-height: 0; padding-block: 32px; }
+  .record-sleeve { width: min(76%, 340px); }
+}

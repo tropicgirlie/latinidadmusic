@@ -60,6 +60,30 @@ for (const article of document.querySelectorAll('.br-entry')) {
   });
 }
 
+const countryPicker = document.querySelector('.country-picker');
+const featuredPanels = document.querySelectorAll('[data-feature]');
+
+function featureCountry(country) {
+  for (const panel of featuredPanels) {
+    panel.hidden = panel.dataset.feature !== country;
+  }
+  for (const option of countryPicker.elements) {
+    option.checked = option.value === country;
+  }
+}
+
+const initialCountry = new URLSearchParams(location.search).get('country');
+featureCountry(initialCountry === 'brazil' ? 'brazil' : 'colombia');
+countryPicker.hidden = false;
+countryPicker.addEventListener('change', event => {
+  const country = event.target.value;
+  featureCountry(country);
+  const url = new URL(location.href);
+  if (country === 'colombia') url.searchParams.delete('country');
+  else url.searchParams.set('country', country);
+  history.replaceState(history.state, '', url);
+});
+
 const storageKey = 'latinidad-saved-rhythms-v1';
 let activeRhythm = 'cumbia';
 let saved = new Set();
