@@ -51,10 +51,19 @@ const rhythms = {
   }
 };
 
+const savedEntries = new Map(Object.entries(rhythms));
+for (const article of document.querySelectorAll('.br-entry')) {
+  savedEntries.set(article.id, {
+    title: article.querySelector('h3').textContent,
+    number: 'BRAZIL / VOL. 02',
+    article
+  });
+}
+
 const storageKey = 'latinidad-saved-rhythms-v1';
 let activeRhythm = 'cumbia';
 let saved = new Set();
-try { saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(key => rhythms[key])); } catch (_) {}
+try { saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(key => savedEntries.has(key))); } catch (_) {}
 
 const $ = selector => document.querySelector(selector);
 const translate = source => window.LatinidadI18n.t(source);
@@ -95,7 +104,7 @@ function updateSaved() {
   document.querySelectorAll('[data-save]').forEach(button => {
     const isSaved = saved.has(button.dataset.save);
     button.setAttribute('aria-pressed', String(isSaved));
-    const title = rhythms[button.dataset.save].title;
+    const title = savedEntries.get(button.dataset.save).title;
     button.setAttribute('aria-label', currentLanguage() === 'es' ? `${isSaved ? 'Quitar' : 'Guardar'} ${title}${isSaved ? ' de mis ritmos' : ''}` : currentLanguage() === 'pt-BR' ? `${isSaved ? 'Remover' : 'Salvar'} ${title}${isSaved ? ' dos meus ritmos' : ''}` : `${isSaved ? 'Remove' : 'Save'} ${title}${isSaved ? ' from saved rhythms' : ''}`);
     button.textContent = isSaved ? '♥' : '♡';
   });
@@ -106,13 +115,22 @@ function updateSaved() {
     const hint = document.createElement('small'); hint.textContent = translate('Tap a heart on any rhythm card to keep it close.'); empty.append(hint); content.append(empty);
   } else {
     [...saved].forEach(key => {
+      const entry = savedEntries.get(key);
       const item = document.createElement('div'); item.className = 'saved-item';
       const go = document.createElement('button'); go.type='button';
-      const name = document.createElement('strong'); name.textContent = rhythms[key].title;
-      const region = document.createElement('span'); region.textContent = translate(rhythms[key].number);
+      const name = document.createElement('strong'); name.textContent = entry.title;
+      const region = document.createElement('span'); region.textContent = translate(entry.number);
       go.append(name, region);
-      go.addEventListener('click', () => { closeDrawer(); renderRhythm(key, true); });
-      const remove = document.createElement('button'); remove.type='button'; remove.className='remove'; remove.textContent='×'; remove.setAttribute('aria-label', currentLanguage() === 'es' ? `Quitar ${rhythms[key].title}` : currentLanguage() === 'pt-BR' ? `Remover ${rhythms[key].title}` : `Remove ${rhythms[key].title}`);
+      go.addEventListener('click', () => {
+        closeDrawer();
+        if (entry.article) {
+          entry.article.focus({preventScroll: true});
+          entry.article.scrollIntoView({block: 'start'});
+        } else {
+          renderRhythm(key, true);
+        }
+      });
+      const remove = document.createElement('button'); remove.type='button'; remove.className='remove'; remove.textContent='×'; remove.setAttribute('aria-label', currentLanguage() === 'es' ? `Quitar ${entry.title}` : currentLanguage() === 'pt-BR' ? `Remover ${entry.title}` : `Remove ${entry.title}`);
       remove.addEventListener('click', () => toggleSaved(key));
       item.append(go, remove); content.append(item);
     });

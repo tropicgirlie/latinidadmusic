@@ -93,3 +93,18 @@ body{font-family:'Faustina',Georgia,serif;font-size:17px;line-height:1.5}
   background: repeating-radial-gradient(circle at 30% 54%, #633649 0 8px, transparent 9px 26px),
               repeating-radial-gradient(circle at 75% 54%, #98586a 0 6px, transparent 7px 26px);
 }
+
+.br-guide { padding-block: clamp(44px, 7vw, 100px); background: #f3eee4; color: #172922; }
+.br-guide h2 { margin: 0 0 32px; font: 730 clamp(38px, 5vw, 70px)/1.04 'Truculenta', sans-serif; }
+.br-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(24px, 5vw, 76px); }
+.br-entry { border-top: 2px solid #52695a; padding-block: 20px; scroll-margin-top: 80px; }
+.br-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.br-entry-head .save-button { flex-shrink: 0; }
+.br-entry .journey-place { color: #44634d; margin: 0 0 4px; }
+.br-entry h3 { margin: 0; font: 700 clamp(32px, 4vw, 52px)/1.08 'Truculenta', sans-serif; }
+.br-entry > p { max-width: 62ch; }
+.br-links { display: grid; justify-items: start; gap: 4px; }
+.br-links h4 { margin: 12px 0 0; font: 700 14px 'Truculenta', sans-serif; }
+.br-links a { color: #24513f; text-decoration: underline; text-underline-offset: .22em; }
+#brasil, #brasil-listen { scroll-margin-top: 72px; }
+@media (max-width: 720px) { .br-grid { grid-template-columns: 1fr; gap: 8px; } }
